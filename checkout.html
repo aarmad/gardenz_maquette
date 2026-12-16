@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commande — Gardenz</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/img/brand/logo-dark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-solid="true">
+<div id="gz-header"></div>
+
+<main class="page checkout">
+  <div class="container">
+    <div class="demo-note">Maquette : aucune commande n'est passée et aucun paiement n'est demandé sur cette page.</div>
+    <ol class="steps" id="steps">
+      <li class="is-on" data-step="1"><span>1</span>Coordonnées</li>
+      <li data-step="2"><span>2</span>Livraison</li>
+      <li data-step="3"><span>3</span>Paiement</li>
+    </ol>
+
+    <div class="co">
+      <div class="co__main">
+        <!-- Étape 1 -->
+        <section class="co__step" data-panel="1">
+          <h1 class="co__title">Tes <em>coordonnées.</em></h1>
+          <div class="fields">
+            <label><span>Prénom</span><input autocomplete="off" placeholder="Camille"></label>
+            <label><span>Nom</span><input autocomplete="off" placeholder="Martin"></label>
+            <label class="full"><span>E-mail</span><input type="email" autocomplete="off" placeholder="ton@email.fr"></label>
+            <label class="full"><span>Adresse</span><input autocomplete="off" placeholder="2 rue d'Alexandrie"></label>
+            <label><span>Code postal</span><input autocomplete="off" placeholder="75002"></label>
+            <label><span>Ville</span><input autocomplete="off" placeholder="Paris"></label>
+          </div>
+          <label class="check"><input type="checkbox" checked><span>Je certifie avoir 18 ans ou plus.</span></label>
+          <button class="btn btn--lime" data-next="2">Continuer vers la livraison <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        </section>
+
+        <!-- Étape 2 -->
+        <section class="co__step" data-panel="2" hidden>
+          <h1 class="co__title">Mode de <em>livraison.</em></h1>
+          <div class="options" id="shipOpts">
+            <label class="opt"><input type="radio" name="ship" value="relais" checked>
+              <span class="opt__ico">🚀</span><span class="opt__txt"><b>Point relais</b>Livré en 24 à 48 h · offert dès 49 €</span><span class="opt__price" data-ship="relais"></span></label>
+            <label class="opt"><input type="radio" name="ship" value="home">
+              <span class="opt__ico">🏠</span><span class="opt__txt"><b>À domicile</b>Livré en 24 à 48 h · offert dès 79 €</span><span class="opt__price" data-ship="home"></span></label>
+          </div>
+          <p class="co__hint">Toutes les commandes partent en emballage neutre, sans mention du contenu.</p>
+          <div class="co__nav">
+            <button class="btn btn--ghost" data-next="1">Retour</button>
+            <button class="btn btn--lime" data-next="3">Continuer vers le paiement <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </section>
+
+        <!-- Étape 3 -->
+        <section class="co__step" data-panel="3" hidden>
+          <h1 class="co__title">Paiement <em>sécurisé.</em></h1>
+          <div class="paybox">
+            <div class="paybox__head">
+              <span class="paybox__radio"></span>
+              <div><b>Carte bancaire</b><span>CB, Visa, Mastercard</span></div>
+              <div class="pay" id="payLogos"></div>
+            </div>
+            <div class="paybox__flow">
+              <div class="flow">
+                <div class="flow__step"><span>1</span><b>Tu valides ta commande</b><p>Récapitulatif et montant final affichés ici.</p></div>
+                <div class="flow__step"><span>2</span><b>Redirection vers Up2Pay</b><p>Tu saisis ta carte sur la page sécurisée de la banque, jamais sur Gardenz.</p></div>
+                <div class="flow__step"><span>3</span><b>Validation 3D Secure</b><p>Ta banque confirme le paiement dans son application ou par SMS.</p></div>
+                <div class="flow__step"><span>4</span><b>Confirmation</b><p>E-mail de confirmation, puis expédition sous 24 à 48 h.</p></div>
+              </div>
+              <div class="paybox__secure">
+                <img src="assets/img/payment/up2pay.svg" alt="Up2Pay" width="96" height="38">
+                <img src="assets/img/payment/3dsecure.svg" alt="3D Secure" width="60" height="38">
+                <p>Transactions chiffrées, normes <b>3D Secure</b> et <b>PCI DSS</b>. Gardenz n'a jamais accès à tes données bancaires.</p>
+              </div>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" checked><span>J'accepte les conditions générales de vente.</span></label>
+          <div class="co__nav">
+            <button class="btn btn--ghost" data-next="2">Retour</button>
+            <button class="btn btn--lime" id="payBtn">Payer <strong id="payTotal"></strong> <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+          </div>
+        </section>
+
+        <!-- Confirmation -->
+        <section class="co__step co__done" data-panel="4" hidden>
+          <div class="done__ico"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></div>
+          <h1 class="co__title">Merci, <em>c'est noté !</em></h1>
+          <p>Sur le vrai site, tu serais maintenant redirigé vers la page de paiement sécurisée Up2Pay. Dans cette maquette, la commande s'arrête ici.</p>
+          <a class="btn btn--dark" href="index.html">Retour à l'accueil</a>
+        </section>
+      </div>
+
+      <aside class="co__side">
+        <h2>Ta commande</h2>
+        <div id="coItems"></div>
+        <dl class="co__sum">
+          <div><dt>Sous-total</dt><dd id="coSub"></dd></div>
+          <div><dt>Livraison</dt><dd id="coShip"></dd></div>
+          <div class="is-total"><dt>Total TTC</dt><dd id="coTotal"></dd></div>
+        </dl>
+        <p class="co__pts" id="coPts"></p>
+        <div class="co__pay" id="coPay"></div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div id="gz-footer"></div>
+
+<script src="assets/data/products.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+(() => {
+  const { getCart, clearCart, sizeLabel, cleanName, eur, PAY, prodUrl, catUrl, $, $$ } = window.GZ;
+  $('#payLogos').innerHTML = PAY;
+  $('#coPay').innerHTML = `<span>Paiement sécurisé</span>${PAY}`;
+  const FREE = { relais: 49, home: 79 };
+  let step = 1;
+  const go = n => {
+    step = n;
+    $$('.co__step').forEach(s => s.hidden = +s.dataset.panel !== n);
+    $$('#steps li').forEach(l => { l.classList.toggle('is-on', +l.dataset.step === n); l.classList.toggle('is-done', +l.dataset.step < n); });
+    $('#steps').hidden = n === 4;
+    scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  $$('[data-next]').forEach(b => b.addEventListener('click', () => go(+b.dataset.next)));
+
+  const render = () => {
+    const lines = getCart();
+    const sub = lines.reduce((s, l) => s + l.price * l.qty, 0);
+    const mode = ($('input[name="ship"]:checked') || {}).value || 'relais';
+    const free = sub >= FREE[mode];
+    $$('[data-ship]').forEach(el => { el.textContent = sub >= FREE[el.dataset.ship] ? 'Offerte' : 'Selon poids'; });
+    $('#coItems').innerHTML = lines.length ? lines.map(l => `<a class="co__item" href="${prodUrl(l.id)}"><span class="co__img"><img src="${l.p.img}" alt=""><i>${l.qty}</i></span><span><b>${cleanName(l.p)}</b>${l.p.tiers ? `<small>${sizeLabel(l.p, l.size)}</small>` : ''}</span><strong>${eur(l.price * l.qty)}</strong></a>`).join('')
+      : `<p class="co__empty">Ton panier est vide. <a class="link-arrow" href="${catUrl('all')}">Voir le catalogue</a></p>`;
+    $('#coSub').textContent = eur(sub);
+    $('#coShip').textContent = free ? 'Offerte' : 'Calculée au paiement';
+    $('#coTotal').textContent = eur(sub) + (free ? '' : ' + port');
+    $('#payTotal').textContent = eur(sub);
+    $('#coPts').innerHTML = sub ? `Cette commande te rapporte <b>${Math.floor(sub)} points</b> fidélité.` : '';
+  };
+  $('#shipOpts').addEventListener('change', render);
+  document.addEventListener('gz:cart', render);
+  $('#payBtn').addEventListener('click', () => { go(4); clearCart(); });
+  render();
+})();
+</script>
+</body>
+</html>

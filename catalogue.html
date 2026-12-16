@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Catalogue — Gardenz</title>
+  <meta name="description" content="Le catalogue Gardenz : fleurs et résines CBD, vapes, cartouches, accessoires et produits de la nature.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/img/brand/logo-dark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-solid="true">
+<div id="gz-header"></div>
+
+<main class="page">
+  <section class="plp-hero">
+    <div class="container">
+      <nav class="crumbs" id="crumbs" aria-label="Fil d'Ariane"></nav>
+      <div class="plp-hero__row">
+        <div>
+          <p class="eyebrow" id="cEyebrow">Catalogue</p>
+          <h1 class="plp-hero__title" id="cTitle"></h1>
+        </div>
+        <p class="plp-hero__text" id="cText"></p>
+      </div>
+      <nav class="cats" id="cats" aria-label="Catégories"></nav>
+    </div>
+  </section>
+
+  <section class="plp">
+    <div class="container">
+      <div class="toolbar">
+        <div class="subs" id="subs"></div>
+        <div class="toolbar__right">
+          <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input type="search" id="q" placeholder="Rechercher un produit" aria-label="Rechercher un produit"></label>
+          <label class="sort"><span>Trier</span>
+            <select id="sort" aria-label="Trier les produits">
+              <option value="rel">Pertinence</option>
+              <option value="asc">Prix croissant</option>
+              <option value="desc">Prix décroissant</option>
+              <option value="az">De A à Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <p class="count" id="count"></p>
+      <div class="grid" id="plpGrid"></div>
+      <div class="empty" id="empty" hidden>
+        <strong>Aucun produit ne correspond.</strong>
+        <p>Essaie une autre recherche ou une autre catégorie.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="gz-footer"></div>
+
+<script src="assets/data/products.js"></script>
+<script src="assets/js/common.js"></script>
+<script>
+(() => {
+  const { P, CATS, inCat, card, catUrl, fromPrice, cleanName, reveal, $, $$ } = window.GZ;
+  const qs = new URLSearchParams(location.search);
+  let c = CATS[qs.get('c')] ? qs.get('c') : 'all';
+  let sub = qs.get('s') || '';
+  let q = '';
+
+  const subOf = p => p.crumbs && p.crumbs.length ? p.crumbs[p.crumbs.length - 1] : '';
+  const pretty = s => s.toLowerCase().replace(/(^|\s)\S/g, m => m.toUpperCase()).replace(/\bCbd\b/g, 'CBD').replace(/\bThc\b/g, 'THC').replace(/\bCb2\b/g, 'CB2');
+
+  const head = () => {
+    const cat = CATS[c];
+    document.title = `${cat.label} — Gardenz`;
+    $('#cTitle').innerHTML = cat.label.replace(/(\S+)$/, '<em>$1</em>');
+    $('#cText').textContent = cat.text;
+    $('#crumbs').innerHTML = `<a href="index.html">Accueil</a><span>/</span><b>${cat.label}</b>`;
+    $('#cats').innerHTML = Object.entries(CATS).map(([k, v]) => `<a href="${catUrl(k)}" data-c="${k}" class="${k === c ? 'is-on' : ''}">${v.short}<sup>${P.filter(p => inCat(p, k)).length}</sup></a>`).join('');
+    const subs = [...new Set(P.filter(p => inCat(p, c)).map(subOf).filter(Boolean))];
+    $('#subs').innerHTML = subs.length > 1 ? [`<button data-s="" class="${sub ? '' : 'is-on'}">Tout</button>`, ...subs.map(s => `<button data-s="${s}" class="${s === sub ? 'is-on' : ''}">${pretty(s)}</button>`)].join('') : '';
+  };
+
+  const list = () => {
+    let items = P.filter(p => inCat(p, c) && (!sub || subOf(p) === sub) && (!q || (p.name + ' ' + (p.aromas || []).join(' ') + ' ' + (p.subtitle || '')).toLowerCase().includes(q)));
+    const s = $('#sort').value;
+    if (s === 'asc') items.sort((a, b) => fromPrice(a) - fromPrice(b));
+    if (s === 'desc') items.sort((a, b) => fromPrice(b) - fromPrice(a));
+    if (s === 'az') items.sort((a, b) => cleanName(a).localeCompare(cleanName(b), 'fr'));
+    $('#plpGrid').innerHTML = items.map(card).join('');
+    $('#count').textContent = `${items.length} produit${items.length > 1 ? 's' : ''}`;
+    $('#empty').hidden = items.length > 0;
+  };
+  const sync = () => history.replaceState(null, '', `?c=${c}${sub ? '&s=' + encodeURIComponent(sub) : ''}`);
+
+  $('#cats').addEventListener('click', e => { const a = e.target.closest('[data-c]'); if (!a) return; e.preventDefault(); c = a.dataset.c; sub = ''; sync(); head(); list(); });
+  $('#subs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; sub = b.dataset.s; sync(); head(); list(); });
+  $('#sort').addEventListener('change', list);
+  $('#q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); list(); });
+  head(); list(); reveal();
+})();
+</script>
+</body>
+</html>

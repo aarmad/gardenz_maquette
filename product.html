@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Produit — Gardenz</title>
+  <meta name="description" content="Fiche produit Gardenz : composition, arômes, prix dégressifs et livraison discrète en 24 à 48 h.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/img/brand/logo-dark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-solid="true">
+<div id="gz-header"></div>
+
+<main class="page" id="productPage">
+  <div class="container">
+    <nav class="crumbs" id="crumbs" aria-label="Fil d'Ariane"></nav>
+
+    <section class="pdp">
+      <div class="gallery" id="gallery">
+        <div class="gallery__main" id="galleryMain"></div>
+        <div class="gallery__thumbs" id="galleryThumbs"></div>
+      </div>
+
+      <div class="buy" id="buy">
+        <p class="eyebrow" id="pEyebrow"></p>
+        <h1 class="buy__title" id="pTitle"></h1>
+        <p class="buy__sub" id="pSub"></p>
+        <div class="chips" id="pAromas"></div>
+
+        <div class="buy__price">
+          <span id="pPrice"></span>
+          <span class="buy__unit" id="pUnit"></span>
+        </div>
+
+        <div class="tiers" id="pTiers" role="radiogroup" aria-label="Choisis ta quantité"></div>
+
+        <div class="buy__row">
+          <div class="stepper" aria-label="Quantité">
+            <button type="button" id="qtyMinus" aria-label="Retirer un">−</button>
+            <span id="qtyVal">1</span>
+            <button type="button" id="qtyPlus" aria-label="Ajouter un">+</button>
+          </div>
+          <button class="btn btn--lime atc" id="atc">
+            <span>Ajouter au panier</span><span class="atc__sep"></span><strong id="atcPrice"></strong>
+          </button>
+          <button class="icon-btn buy__fav" id="pFav" aria-label="Ajouter aux favoris"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg></button>
+        </div>
+
+        <div class="buy__ship" id="pShip"></div>
+
+        <ul class="assure">
+          <li><svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg><span><b>Expédié sous 24–48 h</b>Colis neutre, sans mention du contenu</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></svg><span><b>Analysé en laboratoire</b>Bulletin d'analyse indépendant par lot</span></li>
+          <li><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span><b>Paiement sécurisé</b>Carte bancaire via Up2Pay · 3D Secure</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg><span><b>1 € = 1 point fidélité</b>À déduire de tes prochaines commandes</span></li>
+        </ul>
+        <div class="buy__pay" id="pPay"></div>
+
+        <p class="buy__legal" id="pLegal"></p>
+      </div>
+    </section>
+  </div>
+
+  <section class="specs-band" id="specsBand">
+    <div class="container specs-band__grid">
+      <div>
+        <p class="eyebrow eyebrow--light">Fiche technique</p>
+        <h2 class="h2 h2--light" id="specsTitle">En <em>détail.</em></h2>
+      </div>
+      <dl class="specs" id="pSpecs"></dl>
+    </div>
+  </section>
+
+  <section class="section story" id="storySection">
+    <div class="container story__grid">
+      <aside class="story__aside">
+        <p class="eyebrow">Le produit</p>
+        <p class="story__lead" id="pLead"></p>
+      </aside>
+      <article class="story__body" id="pBody"></article>
+    </div>
+  </section>
+
+  <section class="section faq faq--pdp" id="faqSection">
+    <div class="container faq__grid">
+      <div class="faq__head">
+        <p class="eyebrow">Questions fréquentes</p>
+        <h2 class="h2">Tout savoir <em>avant de commander.</em></h2>
+      </div>
+      <div class="faq__list" id="pFaq"></div>
+    </div>
+  </section>
+
+  <section class="section related">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Dans le même univers</p>
+          <h2 class="h2">Tu vas <em>aimer aussi.</em></h2>
+        </div>
+        <a class="link-arrow" id="relatedAll" href="catalogue.html">Voir toute la catégorie <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="grid" id="related"></div>
+    </div>
+  </section>
+</main>
+
+<div class="mbar" id="mbar">
+  <div><strong id="mbarName"></strong><span id="mbarPrice"></span></div>
+  <button class="btn btn--lime" id="mbarBtn">Ajouter</button>
+</div>
+
+<div id="gz-footer"></div>
+
+<script src="assets/data/products.js"></script>
+<script src="assets/js/common.js"></script>
+<script src="assets/js/product.js"></script>
+</body>
+</html>
